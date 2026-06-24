@@ -1,6 +1,6 @@
-# Computrabajo Challenge - React Native Job App
+# Computrabajo Challenge - React Native (Expo) Job App
 
-This project is a mobile application built with React Native that consumes the Remotive Jobs API to display remote job listings. It includes search, filters, favorites persistence, and a detailed job view.
+This project is a mobile application built with **React Native (Expo)** that consumes the Remotive Jobs API to display remote job listings. It includes search, filters, favorites persistence, and a detailed job view.
 
 ---
 
@@ -15,24 +15,38 @@ This project is a mobile application built with React Native that consumes the R
   - Location
   - Publication date
   - Job type
-- Handles loading, error, and empty states
+- Handles:
+  - Loading state
+  - Error state
+  - Empty results state
+
+---
 
 ### 🔎 Search
-- Search jobs by job title or company name
+- Search jobs by:
+  - Job title
+  - Company name
 - Instant filtering while typing
 
+---
+
 ### 🏷️ Filters
-- Filter jobs by category (from `/categories` endpoint)
-- Filter jobs by job type (full-time, contract, etc.)
-- Combined filtering with search
+- Filter jobs by:
+  - Category (from `/categories` endpoint)
+  - Job type (full-time, contract, etc.)
+- Combined filters with search
 - Modal-based UI for better UX
 
+---
+
 ### ❤️ Favorites
-- Add or remove jobs from favorites
+- Add / remove jobs from favorites
 - Favorites persist using AsyncStorage
 - Dedicated Favorites screen
 - Visual indicator for saved jobs
 - Counter badge in Home screen
+
+---
 
 ### 📱 Job Detail Screen
 - Full job information:
@@ -44,17 +58,20 @@ This project is a mobile application built with React Native that consumes the R
   - Job type
   - Salary (if available)
   - Publication date
-  - Full HTML description (rendered properly)
+  - Full HTML description rendered with `react-native-render-html`
 
 - Actions:
   - Save / remove favorite
-  - Apply to job (external link)
-  - Share job
+  - Apply to job (opens external URL using Linking)
+  - Share job using native Share API
   - Navigate back
+
+---
 
 ### 🔄 Pull to Refresh
 - Refresh job list manually
 - Clears filters and reloads data from API
+- Improves UX with fresh data
 
 ---
 
@@ -64,8 +81,12 @@ This project is a mobile application built with React Native that consumes the R
 - TypeScript
 - Zustand (state management)
 - AsyncStorage (local persistence)
-- React Navigation (stack navigation)
+- React Navigation (native stack)
+- react-native-safe-area-context
 - react-native-render-html
+- Expo APIs:
+  - Linking
+  - Share
 - Ionicons
 - Remotive API
 
@@ -73,8 +94,11 @@ This project is a mobile application built with React Native that consumes the R
 
 ## 🌐 API Reference
 
-Jobs API: https://remotive.com/api/remote-jobs  
-Categories API: https://remotive.com/api/remote-jobs/categories  
+Jobs API:  
+https://remotive.com/api/remote-jobs  
+
+Categories API:  
+https://remotive.com/api/remote-jobs/categories  
 
 ---
 
@@ -94,43 +118,49 @@ src/
 
 ---
 
-## 🚀 Getting Started
+## 🚀 Getting Started (Expo)
 
 ### 1. Clone repository
-git clone https://github.com/fcarlosg09/challenge_computrabajo.git
-cd computrabajo-challenge
+
+git clone https://github.com/fcarlosg09/challenge_computrabajo.git 
+cd ComputrabajoChallenge  
+
+---
 
 ### 2. Install dependencies
-npm install
 
-or
-yarn install
+npm install  
 
-### 3. Start project
-npm run start
+---
+
+### 3. Start Expo project
+
+npx expo start  
+
+---
 
 ### 4. Run on device
 
-Expo Go:
-- Install Expo Go app
-- Scan QR from terminal
+#### 📱 Expo Go (recommended)
+- Install **Expo Go** from Play Store or App Store
+- Scan QR code from terminal
 
-Android:
-npm run android
+#### 💻 Android Emulator
+npx expo run:android
 
-iOS (Mac only):
-npm run ios
+#### 🍎 iOS Simulator (Mac only)
+npx expo run:ios
 
 ---
 
 ## ⚙️ State Management
 
-- Zustand manages:
-  - Jobs data
-  - Search state
+- Zustand is used for global state:
+  - Jobs
+  - Search
   - Filters (category, job type)
   - Favorites
-  - Loading and error states
+  - Loading & error states
 
 - Favorites persistence:
   - zustand persist middleware
@@ -140,20 +170,20 @@ npm run ios
 
 ## 💡 Key Highlights
 
-- Clean modular architecture
-- Reusable components
+- Built with Expo for fast development
+- Clean and modular architecture
+- Reusable components (JobCard, Filters, Modal)
 - Optimized filtering logic
 - Persistent favorites system
-- Smooth UI interactions
+- Smooth UI animations
 - Separation of concerns (API / Store / UI)
 
 ---
 
 ## 📦 Scripts
 
-npm run start  
-npm run android  
-npm run ios  
-npm run web  
+npx expo start  
+npx expo run:android  
+npx expo run:ios  
 
 ---
